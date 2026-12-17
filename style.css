@@ -1,0 +1,40 @@
+:root{--bg:#fff;--side:#f3f4f6;--text:#14171c;--muted:#5a6270;--line:#e3e5e9;--link:#0b57d0;color-scheme:light}
+:root.dark{--bg:#121417;--side:#1a1d22;--text:#eceef1;--muted:#a0a8b4;--line:#2b2f36;--link:#8ab4f8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{display:grid;grid-template-columns:20rem minmax(0,1fr);background:var(--bg);color:var(--text);font:1rem/1.65 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--link);text-decoration:underline}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:flex-start}
+img{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#fff;margin-bottom:1.25rem;flex-shrink:0}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:.4rem}
+.role{font-weight:500}
+aside p:not(.role),address,h3+p{color:var(--muted)}
+nav,address{display:flex;flex-direction:column;gap:.35rem;font-style:normal}
+nav{margin:2rem 0;font-weight:500}
+address{margin-top:auto;font-size:.9rem}
+button{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:.25rem .8rem;margin-top:1rem;cursor:pointer}
+main{max-width:54rem;width:100%;padding:4rem clamp(1.25rem,5vw,4.5rem)}
+section{margin-bottom:4.5rem;scroll-margin-top:2rem}
+.lead{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.02em;font-weight:500;margin-bottom:1.25rem}
+#about p+p{color:var(--muted);max-width:36rem}
+h2{font-size:1.15rem;padding-bottom:.75rem;border-bottom:2px solid var(--text)}
+h3{font-size:1.05rem;line-height:1.4;margin-bottom:.25rem}
+article{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin-top:.75rem}
+li{font-size:.8rem;background:var(--side);border-radius:4px;padding:.15rem .6rem}
+dl{display:grid;grid-template-columns:9rem 1fr}
+dt,dd{padding:.8rem 0;border-bottom:1px solid var(--line)}
+dt{font-weight:500}
+#contact p{margin-top:1rem}
+#contact a{color:var(--link)}
+@media(max-width:760px){
+  body{display:block}
+  aside{position:static;height:auto;padding:2rem 1.25rem}
+  nav{flex-direction:row;flex-wrap:wrap;gap:1rem;margin:1.25rem 0}
+  main{padding-top:2.5rem}
+  dl{grid-template-columns:1fr}
+  dt{border:0;padding-bottom:0}
+  dd{padding-top:0}
+}
+#themeToggle{position:fixed;top:1rem;right:1rem;z-index:1;margin:0;background:var(--bg);padding:.4rem .9rem;border-radius:99px}
